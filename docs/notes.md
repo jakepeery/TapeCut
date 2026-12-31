@@ -173,14 +173,16 @@ Run it from a PowerShell window or with `powershell -File`: redirecting its
 output inside PowerShell 5.1 turns PyInstaller's progress messages into errors.
 Set the version in `packaging/build_msi.py`.
 
+The MSI is marked as needing no administrator approval (the word count in
+its summary, set in `build_msi.py`), because it installs only into the user's
+own folders. Through 0.2.5 it lacked the mark and Windows asked every time.
+
 A newer MSI replaces an older one. The installer has no pages of its own, so it
 starts TapeCut when it finishes and TapeCut says it is installed
 (`event_first.installed_message`).
 
 ## Known problems and limits
 
-- The installer asks for Windows administrator approval although it installs
-  into the user's own folders. Not yet looked into.
 - The installer is unsigned, so Windows warns about an unknown publisher.
 - Two cuts between the same two keyframes export, but the second clip starts at
   the next keyframe.

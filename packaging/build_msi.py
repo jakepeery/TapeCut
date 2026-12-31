@@ -7,7 +7,7 @@ import shutil
 import msilib as m
 from msilib import schema, sequence
 
-VERSION='0.2.5'
+VERSION='0.2.6'
 UPGRADE='{6D476A3F-743F-4CEF-9D6C-B1F5D574E87D}'
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'dist'/'TapeCut'
@@ -42,6 +42,12 @@ def build():
     if not m.AMD64 or not (SOURCE/'TapeCut.exe').is_file():raise RuntimeError('Build x64 TapeCut first.')
     notices()
     db=m.init_database(str(MSI),schema,'TapeCut',guid('product-'+VERSION),VERSION,'TapeCut')
+    # Everything goes into the user's own folders, so say that no administrator
+    # approval is needed. Without this Windows asks for it on every install. Word
+    # count 2 is the usual packaging; adding 8 is the no-approval mark.
+    summary=db.GetSummaryInformation(20)
+    summary.SetProperty(m.PID_WORDCOUNT,2|8)
+    summary.Persist()
     for table in sequence.tables:
         rows=[row for row in getattr(sequence,table) if row[2]>0]
         m.add_data(db,table,rows)
