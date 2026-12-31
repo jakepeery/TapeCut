@@ -74,11 +74,11 @@ the same menu deletes the copy, never the video.
 Install 64-bit Python 3.12 (with Tk, pip and the py launcher), then double-click
 **TapeCut.cmd**. The first launch downloads the pinned libraries into `lib`,
 including FFmpeg. For the AI features run
-`py -3.12 ai_setup.py --packages faces pictures` (read the picture model's licence
+`py -3.12 src/ai_setup.py --packages faces pictures` (read the picture model's licence
 first). Code changes take effect when you restart TapeCut. Reviews stay in the
 ignored `reviews` folder.
 
-`py -3.12 share_build.py` makes a source ZIP; `.\build_windows.ps1` (x64 Python
+`.\build_windows.ps1` (x64 Python
 3.12) builds the MSI, runs a self-test and writes the installer to `dist`. Notes
 for anyone changing the code are in [docs/notes.md](docs/notes.md), and the full guide to the
 event workspace is in [docs/guide.md](docs/guide.md).
@@ -94,7 +94,7 @@ Local reviews autosave on this PC. **File → Save tape edits** (Ctrl+S) creates
 
 Send the .tapecut file and an exact copy of the original MPG or joined MKV. Sessions reveal the source filename and editing decisions. Choose **Open tape edits** (Ctrl+Shift+O). TapeCut looks beside the session and among previously opened tapes, or you can locate a renamed copy. It checks the recording using SHA-256. Verification and scanning may take time. Recipients can review and export without optional AI models. The grouping toggle stays locked to the saved mode while working in a session.
 
-To compare an ordinary saved review against previously fitted models, run `py -3.12 compare_review.py "path to recording.mpg"` in the development folder. It needs the optional vision dependencies and fitted models. It writes comparison reports under reviews without retraining. Any suggestion includes ignored and pending candidates. Event and shot counts include active cuts only. Matches allow three seconds in either direction.
+To compare an ordinary saved review against previously fitted models, run `py -3.12 tools/compare_review.py "path to recording.mpg"` in the development folder. It needs the optional vision dependencies and fitted models. It writes comparison reports under reviews without retraining. Any suggestion includes ignored and pending candidates. Event and shot counts include active cuts only. Matches allow three seconds in either direction.
 
 ## Review a tape
 
@@ -135,7 +135,7 @@ Exports copy the first video and optional first audio stream to MKV without reco
 
 The ignored reviews folder holds recent absolute paths, feature arrays and edits keyed by path, size and modification time. Moving a source triggers a new scan. Back up reviews separately to retain decisions. Preview frames are held in memory. The scan reads audio blocks directly from FFmpeg. Preview playback uses a short local WAV file removed on normal shutdown. Avoid sharing the working folder with private data. Share a clean clone or git archive instead.
 
-Run tests with `py -3.12 -m unittest -v` after setup. To pre-scan from a terminal, run py -3.12 engine.py followed by quoted MPG paths. Open the same paths in the app to review. The scan cache is reusable when tuning suggest() in engine.py. Saved decisions override new suggestions.
+Run tests with `py -3.12 -m unittest discover -s tests -t .` after setup. To pre-scan from a terminal, run py -3.12 src/engine.py followed by quoted MPG paths. Open the same paths in the app to review. The scan cache is reusable when tuning suggest() in engine.py. Saved decisions override new suggestions.
 
 ### Check against manual edits
 
@@ -164,7 +164,7 @@ The training data, fitted weights and comparison report stay under the ignored r
 
 Use start and end for the outer limits of the edited material. Each inner array is one transition. Give either a shared cut or the end of one clip and the start of its successor. Include all internal transitions over the labeled span. The remaining candidates in the span are treated as ordinary shots. Do not include a tape with large unknown gaps as if it were fully labeled.
 
-Run py -3.12 grouping.py reviews/event-training.json in the project folder. This replaces reviews/events.json and reviews/event-comparison.csv. A hit requires an event within three seconds of either annotated endpoint. Only one prediction can match each transition. The first and last three seconds of the labeled span are excluded to avoid counting outer trims. Original compares the existing Event labels. Tuned uses all examples. Other tapes only refits the weights and threshold without the evaluated tape. Use an unseen recording to measure generalization after tuning.
+Run py -3.12 src/grouping.py reviews/event-training.json in the project folder. This replaces reviews/events.json and reviews/event-comparison.csv. A hit requires an event within three seconds of either annotated endpoint. Only one prediction can match each transition. The first and last three seconds of the labeled span are excluded to avoid counting outer trims. Original compares the existing Event labels. Tuned uses all examples. Other tapes only refits the weights and threshold without the evaluated tape. Use an unseen recording to measure generalization after tuning.
 
 ### Highlight motion
 
@@ -214,7 +214,7 @@ The comparison runs separately from review and export. It requires Python 3.12, 
 
 Install the optional runtime with `py -3.12 -m pip install --target lib/inference --no-deps onnxruntime-directml==1.24.4 tokenizers==1.0.1 flatbuffers packaging protobuf sympy mpmath huggingface_hub pyyaml tqdm filelock fsspec httpx httpcore h11 anyio certifi idna typing_extensions colorama`. Get the [MobileCLIP-S0 ONNX files](https://huggingface.co/Xenova/mobileclip_s0/tree/757d59c9c6870a76a4b0306f05f5061bca15c39f) and review the license. Put LICENSE, tokenizer.json, onnx/vision_model.onnx and onnx/text_model.onnx directly in lib/mobileclip without subfolders.
 
-Run `py -3.12 mobileclip.py` to compare the original grouping against seven additional visual features using DirectML. Each candidate uses samples 3, 10, 30 and 60 seconds away on each side, clipped to the available range. The comparison keeps the original candidate generator for consistency. Other tape excludes the evaluated tape from training. Both tapes measures fit on the training data. Each manual transition can match once within three seconds of either endpoint.
+Run `py -3.12 src/mobileclip.py` to compare the original grouping against seven additional visual features using DirectML. Each candidate uses samples 3, 10, 30 and 60 seconds away on each side, clipped to the available range. The comparison keeps the original candidate generator for consistency. Other tape excludes the evaluated tape from training. Both tapes measures fit on the training data. Each manual transition can match once within three seconds of either endpoint.
 
 The local reviews folder contains cached vectors and regenerated mobileclip-*.csv reports. The shots report uses the combined fit and gives proposed times before keyframe rounding. Edit reviews/categories.json and rerun to rank different labels on the manual intervals. Samples cluster around cuts and labels are unverified. Save corrections in a separate copy. Use `py -3.12 benchmark_device.py` to run a separate GPU and CPU timing test on 96 frames. No uploads are performed.
 
@@ -226,9 +226,9 @@ The tuned checkbox uses the expanded standard model when available, falling back
 
 In TapeCut, check START and END and review every event in that range. Use Review gap to add missing events. Select **Save event example…** when finished. This stores one confirmed example per capture under reviews/examples. Saving again replaces that example. Shot and Ignore decisions are unnecessary. You can confirm a continuous recording with zero internal events. No export is needed.
 
-For an archive of clips cut by hand in an earlier edit, run `py -3.12 manual_events.py <folder>` to rebuild reviews/manual-events.json. This importer understands the observed uncompressed Premiere projects and compares the other MP4s to visual fingerprints of local captures. Review manual-alignment.csv for weak matches and contained previews. A preview entirely inside another event is excluded. Check these local files before training on a different archive. Each source filename must be unique.
+For an archive of clips cut by hand in an earlier edit, run `py -3.12 src/manual_events.py <folder>` to rebuild reviews/manual-events.json. This importer understands the observed uncompressed Premiere projects and compares the other MP4s to visual fingerprints of local captures. Review manual-alignment.csv for weak matches and contained previews. A preview entirely inside another event is excluded. Check these local files before training on a different archive. Each source filename must be unique.
 
-Run `py -3.12 learn_events.py --vision` to retrain using the archive and confirmed examples. Omit --vision for standard grouping only. A confirmed example supersedes a matching archive filename. Revisit a changed source before training. The two optional models and reports stay in reviews/ and leave the current GUI model, saved reviews, and exports untouched.
+Run `py -3.12 src/learn_events.py --vision` to retrain using the archive and confirmed examples. Omit --vision for standard grouping only. A confirmed example supersedes a matching archive filename. Revisit a changed source before training. The two optional models and reports stay in reviews/ and leave the current GUI model, saved reviews, and exports untouched.
 
 - expanded-results.csv compares models. Held out excludes every file for the tape under test, including .5 and numbered parts. Pilot only trains on 13 and 16 using the new project references. Training fit reuses the reference examples and cannot estimate performance on new tapes.
 - expanded-boundaries.csv identifies misses, unavailable candidates and extra event suggestions. Each transition can match once within three seconds of either edited endpoint. The five-second columns are a sensitivity check. File joins are excluded. The comparison uses the pilot candidate detector before separate post-motion recovery.
@@ -240,4 +240,4 @@ Choose **Find more cuts** after opening a tape. This optional pass uses the curr
 
 New proposals appear as **Check**. They stay out of exports until explicitly marked Event or Shot. Ignore dismisses a check. Use **Priority checks** for a shorter list, **All pending checks** for maximum coverage and **All extra cuts** to revisit decisions. Adjust timing before accepting a check. The pending filters advance when you make a decision. Run the check separately for each grouping mode.
 
-Run `py -3.12 check_recovery.py` to recreate reviews/cut-recovery.csv and reviews/cut-volume.csv from the manual archive. The comparison credits each reference once within three seconds of either endpoint. It checks availability of nearby proposals, independently of event classification. The detector was tuned on these captures. Other suggestions can include valid shots because the references cover events only.
+Run `py -3.12 tools/check_recovery.py` to recreate reviews/cut-recovery.csv and reviews/cut-volume.csv from the manual archive. The comparison credits each reference once within three seconds of either endpoint. It checks availability of nearby proposals, independently of event classification. The detector was tuned on these captures. Other suggestions can include valid shots because the references cover events only.

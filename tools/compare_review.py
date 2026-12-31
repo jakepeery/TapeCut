@@ -1,4 +1,7 @@
 """Evaluate a saved review with frozen models. Never fit or update a grouping model."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))  # the program's modules
 import csv
 import json
 import argparse

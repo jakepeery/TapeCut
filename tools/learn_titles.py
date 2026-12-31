@@ -5,13 +5,16 @@ once its picture fingerprint is saved, and that used to happen only when Apply w
 pressed in the metadata editor. Most of the library was titled before that, or
 outside the editor, so the learner knew a small part of it.
 
-  py -3.12 learn_titles.py            fingerprint every titled event that has none yet
-  py -3.12 learn_titles.py --check    measure suggestions with each tape held out
+  py -3.12 tools/learn_titles.py            fingerprint every titled event that has none yet
+  py -3.12 tools/learn_titles.py --check    measure suggestions with each tape held out
 
 The check suggests a title for every titled event using only the other tapes, and
 counts how often the owner's title is the first choice or one of the choices.
 Everything stays on this computer.
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))  # the program's modules
 import argparse
 import json
 from pathlib import Path

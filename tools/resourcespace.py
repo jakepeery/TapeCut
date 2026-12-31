@@ -33,6 +33,9 @@ file is not part of the signature. Two details the documentation does not give
 are settings to check on the real server: the date format (ISO, YYYY-MM-DD, is
 sent) and how a tag field takes several values (a comma-separated list is sent).
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))  # the program's modules
 import csv
 import hashlib
 import json
@@ -258,7 +261,7 @@ def send(folder, client=None, settings=None, record_folder=None, progress=print,
 
 if __name__ == '__main__':
     if len(sys.argv) < 2:
-        print('Usage: py -3.12 resourcespace.py EXPORT_FOLDER [--dry-run]')
+        print('Usage: py -3.12 tools/resourcespace.py EXPORT_FOLDER [--dry-run]')
         sys.exit(2)
     try:
         print(send(sys.argv[1], dry_run='--dry-run' in sys.argv,

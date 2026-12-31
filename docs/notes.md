@@ -24,7 +24,7 @@ is put together, which decisions still hold, and what is known to be wrong.
   the user runs by hand.
 - **Never change a decision the user made.** Reviewed cuts, titles and names are
   kept. Suggestions fill only empty fields and are marked as suggestions.
-- **Tests:** `py -3.12 -m unittest`. They use made-up video from FFmpeg's test
+- **Tests:** `py -3.12 -m unittest discover -s tests -t .`. They use made-up video from FFmpeg's test
   sources and made-up face vectors, so they need no recordings or models.
 
 ## Code style
@@ -39,7 +39,21 @@ style.
 ## How it is put together
 
 A Windows desktop program in Python 3.12 and Tk. `TapeCut.cmd` runs it from
-source; `event_first.py` is the entry point of the installed program.
+source; `src/event_first.py` is the entry point of the installed program.
+
+| Folder | Holds |
+|---|---|
+| `src/` | the program. Plain modules that import each other by name, not a package |
+| `tests/` | the tests. `tests/__init__.py` puts `src/` and `tools/` on the path |
+| `tools/` | scripts run by hand; each adds `src/` to its path |
+| `packaging/` | `build_msi.py`, used by `build_windows.ps1` |
+| `models/` | the starter event models that ship with the program |
+| `lib/`, `reviews/`, `dist/`, `.build/` | ignored by git: packages, the user's data, build output |
+
+`engine.ROOT` is the repository folder from source and the bundled files when
+installed; `models/`, `lib/` and `reviews/` are found from it.
+
+The parts of the program, all in `src/`:
 
 | Part | Files |
 |---|---|
@@ -53,8 +67,9 @@ source; `event_first.py` is the entry point of the installed program.
 | Joined tapes | `tapes.py`, `tape_join.py`, `join_ui.py`, `join_queue.py`, `carry_edits.py` |
 | Saved tape edits (.tapecut) | `sessions.py` |
 | Faces, dates, titles | `face_finder.py`, `people_ui.py`, `date_reader.py`, `date_stamp.py`, `metadata_ai.py`, `mobileclip.py`, `ai_setup.py` |
-| Tools run by hand | `learn_events.py`, `learn_titles.py`, `manual_events.py`, `local_ai_batch.py`, `resourcespace.py` |
-| Build | `build_windows.ps1`, `build_msi.py`, `smoke_windows.py`, `share_build.py` |
+| Training (also used by the program) | `learn_events.py`, `manual_events.py` |
+| Tools run by hand (`tools/`) | `learn_titles.py`, `local_ai_batch.py`, `resourcespace.py`, `compare_review.py`, `check_recovery.py`, `benchmark_device.py` |
+| Build | `build_windows.ps1`, `packaging/build_msi.py`, and the packaged self-test in `smoke_windows.py` |
 
 ### Where data lives
 
@@ -153,10 +168,10 @@ is 20 MB; a jump took 0.7 s from the original and 0.35 s from the copy.
 ## Building and releasing
 
 `.\build_windows.ps1` (x64 Python 3.12) builds the program with PyInstaller,
-runs the packaged self-test, and writes the MSI to `dist/` with `build_msi.py`.
+runs the packaged self-test, and writes the MSI to `dist/` with `packaging/build_msi.py`.
 Run it from a PowerShell window or with `powershell -File`: redirecting its
 output inside PowerShell 5.1 turns PyInstaller's progress messages into errors.
-Set the version in `build_msi.py`.
+Set the version in `packaging/build_msi.py`.
 
 A newer MSI replaces an older one. The installer has no pages of its own, so it
 starts TapeCut when it finishes and TapeCut says it is installed

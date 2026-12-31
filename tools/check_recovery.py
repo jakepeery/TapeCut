@@ -1,4 +1,7 @@
 """Measure candidate coverage against the manual event archive, independent of grouping."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))  # the program's modules
 import json
 from engine import base, CACHE, np, suggest
 from batch import identity

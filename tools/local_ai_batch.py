@@ -2,7 +2,7 @@
 
 Usage:
 
-    py -3.12 local_ai_batch.py "D:/Captures" [report.md]
+    py -3.12 tools/local_ai_batch.py "D:/Captures" [report.md]
 
 In tape-number order, two passes:
   1. face_finder.scan for every tape, unless its faces are already cached, then
@@ -13,6 +13,9 @@ Captures that are pieces of a .tapejoin in the same folder are skipped; the
 joined tape covers them. Work already cached is not repeated, so the run can be
 stopped and started again. Writes a Markdown report as it goes.
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))  # the program's modules
 from datetime import datetime
 from pathlib import Path
 import re

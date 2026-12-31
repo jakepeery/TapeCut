@@ -6,10 +6,10 @@ not shipped with TapeCut: each user downloads them from the original publisher,
 so the publisher's licence is between them and that user. Every file is checked
 against a known SHA-256 fingerprint, so a changed or broken download is refused.
 
-  py -3.12 ai_setup.py                    show what is installed
-  py -3.12 ai_setup.py --packages faces   install the AI packages (running from
+  py -3.12 src/ai_setup.py                    show what is installed
+  py -3.12 src/ai_setup.py --packages faces   install the AI packages (running from
                                           source) and the face models
-  py -3.12 ai_setup.py pictures           the picture model, after reading its licence
+  py -3.12 src/ai_setup.py pictures           the picture model, after reading its licence
 
 In the app: Help > Download AI models.
 

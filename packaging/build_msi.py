@@ -9,7 +9,7 @@ from msilib import schema, sequence
 
 VERSION='0.2.5'
 UPGRADE='{6D476A3F-743F-4CEF-9D6C-B1F5D574E87D}'
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'dist'/'TapeCut'
 MSI=ROOT/'dist'/f'TapeCut-{VERSION}-windows-x64.msi'
 PACKAGED_MODELS=('_internal/rapidocr_onnxruntime/models/','_internal/onnxruntime/datasets/')

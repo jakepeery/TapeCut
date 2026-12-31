@@ -1,3 +1,6 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))  # the program's modules
 import json
 from mobileclip import CACHE, cases, speed_test, np, sp, ff
 if __name__=='__main__':

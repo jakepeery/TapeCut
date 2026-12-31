@@ -11,7 +11,7 @@ echo Installing local dependencies for Python 3.12...
 py -3.12 -m pip install --target lib --upgrade --only-binary=:all: -r requirements.txt
 if errorlevel 1 goto failed
 :start
-py -3.12 event_first.py
+py -3.12 src\event_first.py
 if errorlevel 1 goto failed
 popd
 exit /b 0

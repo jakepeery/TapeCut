@@ -13,7 +13,7 @@ from unittest import TestCase, main
 
 import batch
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1] / 'src'
 
 
 class FreshInstallTests(TestCase):

@@ -4,8 +4,11 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import wraps
 from threading import Lock
 from collections import defaultdict
-ROOT = Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT/'lib'))
+# The program's folder: the repository when run from source (this file is in src/),
+# the bundled files when installed.
+HERE = Path(__file__).resolve().parent
+ROOT = HERE if getattr(sys,'frozen',False) else HERE.parent
+sys.path.insert(0,str(HERE.parent/'lib'))  # packages when run from source; absent when installed
 import imageio_ffmpeg, numpy as np
 import tapes
 FF = imageio_ffmpeg.get_ffmpeg_exe()
