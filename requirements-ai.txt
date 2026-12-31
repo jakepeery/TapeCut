@@ -1,0 +1,14 @@
+# Optional AI features: dates, faces, picture model. See ai_setup.py.
+onnxruntime-directml==1.24.4
+opencv-python-headless==5.1.0.95
+rapidocr_onnxruntime==1.4.4
+tokenizers==1.0.1
+pyclipper==1.4.0
+shapely==2.2.0
+six==1.17.0
+pyyaml==6.0.5
+flatbuffers==26.12.11
+packaging==26.4
+protobuf==7.37.1
+sympy==1.14.0
+mpmath==1.4.1
