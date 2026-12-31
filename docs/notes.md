@@ -176,6 +176,21 @@ Set the version in `packaging/build_msi.py`.
 The MSI is marked as needing no administrator approval (the word count in
 its summary, set in `build_msi.py`), because it installs only into the user's
 own folders. Through 0.2.5 it lacked the mark and Windows asked every time.
+Updating from one of those versions asks once more, to remove the old copy;
+that prompt names a file under `C:\WINDOWS\Installer`, not TapeCut.
+
+Three things in `build_msi.py` belong together, and each was learned from a
+broken update (0.2.6 and 0.2.7, never released to users). Test an installer
+change as an update from both an old and a current version before releasing:
+
+- The old version is removed before any file is written
+  (`RemoveExistingProducts` at 1450). Written first, the new files could not
+  replace ones installed with administrator rights, and `TapeCut.exe` was left
+  at 0 bytes.
+- Every file that carries a version is listed with it (`file_version`).
+  Listed without one, a DLL loses to the copy on disk, Windows skips it, and
+  the removal of the old version then deletes that copy.
+- `REINSTALLMODE=amus` writes every file on an update, as a second guard.
 
 A newer MSI replaces an older one. The installer has no pages of its own, so it
 starts TapeCut when it finishes and TapeCut says it is installed
