@@ -10,9 +10,11 @@ Free for family, friends and any other noncommercial use. See
 
 ## Getting started
 
-1. **Install.** Run the TapeCut MSI and open TapeCut from the Start menu. It
-   installs just for you (no administrator needed) and includes everything it
-   needs. Windows may warn that the installer is from an unknown publisher:
+1. **Install.** Download the newest `TapeCut-…-windows-x64.msi` from
+   [Releases](https://github.com/jakepeery/TapeCut/releases/latest) and run it.
+   TapeCut opens when the install is done, and is in the Start menu afterwards.
+   It installs just for you and includes everything it needs. A newer installer
+   replaces the old program and keeps your tapes' edits. Windows may warn that the installer is from an unknown publisher:
    choose **More info**, then **Run anyway**.
 2. **Add your tapes.** In **Tape library**, add the video files from your capture
    device: MPEG (.mpg), MP4, MOV, MKV, AVI or TS. TapeCut scans each one, which
